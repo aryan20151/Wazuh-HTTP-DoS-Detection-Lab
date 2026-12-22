@@ -1,0 +1,16 @@
+<group name="local,web,dos,">
+  <rule id="100100" level="3">
+    <decoded_as>python-http</decoded_as>
+    <match>GET / HTTP/1.1</match>
+    <description>HTTP GET request logged on local DoS lab server</description>
+  </rule>
+
+  <rule id="100101" level="10" frequency="20" timeframe="10">
+    <if_matched_sid>100100</if_matched_sid>
+    <same_source_ip />
+    <description>Possible HTTP DoS Attack: High request rate detected (20+ requests in 10s)</description>
+    <mitre>
+      <id>T1499</id>
+    </mitre>
+  </rule>
+</group>

@@ -1,0 +1,9 @@
+<decoder name="python-http">
+  <prematch type="pcre2">^\d+\.\d+\.\d+\.\d+ - - \[</prematch>
+</decoder>
+
+<decoder name="python-http-child">
+  <parent>python-http</parent>
+  <regex type="pcre2">^(\d+\.\d+\.\d+\.\d+) - - \[.+\] "(\w+) (\S+) HTTP</regex>
+  <order>srcip, action, url</order>
+</decoder>
